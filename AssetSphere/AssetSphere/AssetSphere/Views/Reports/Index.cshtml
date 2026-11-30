@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Reports";
+}
+<h3 class="mb-3">Reports</h3>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-journal-text me-2"></i>Inventory Register</h5>
+            <p class="text-muted small">Complete listing of all inventory items.</p>
+            <a asp-action="InventoryRegister" class="btn btn-outline-primary btn-sm align-self-start">View Report</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-clipboard-check me-2"></i>Asset Status Report</h5>
+            <p class="text-muted small">Assets grouped by their current status.</p>
+            <a asp-action="AssetStatus" class="btn btn-outline-primary btn-sm align-self-start">View Report</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-tags me-2"></i>Category Report</h5>
+            <p class="text-muted small">Assets grouped by category.</p>
+            <a asp-action="Category" class="btn btn-outline-primary btn-sm align-self-start">View Report</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-geo-alt me-2"></i>Location Report</h5>
+            <p class="text-muted small">Assets grouped by location.</p>
+            <a asp-action="Location" class="btn btn-outline-primary btn-sm align-self-start">View Report</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-diagram-3 me-2"></i>Department / User Report</h5>
+            <p class="text-muted small">Assets grouped by department.</p>
+            <a asp-action="Department" class="btn btn-outline-primary btn-sm align-self-start">View Report</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5><i class="bi bi-clock-history me-2"></i>Inventory Activity Report</h5>
+            <p class="text-muted small">Audit trail of created, updated and deleted assets.</p>
+            <a asp-action="Activity" class="btn btn-outline-primary btn-sm align-self-start">View Report</a>
+        </div>
+    </div>
+</div>

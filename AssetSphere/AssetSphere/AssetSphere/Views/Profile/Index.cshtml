@@ -1,0 +1,56 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+<h3 class="mb-3">My Profile</h3>
+<div class="card p-4" style="max-width:640px;">
+    @if (!ViewData.ModelState.IsValid) { <div class="alert alert-danger">@Html.ValidationSummary(false)</div> }
+    <div class="row mb-3 text-muted small">
+        <div class="col-6"><strong>Username:</strong> @Model.Username</div>
+        <div class="col-6"><strong>Role:</strong> @Model.RoleName</div>
+        <div class="col-6"><strong>Employee ID:</strong> @Model.EmployeeId</div>
+        <div class="col-6"><strong>Member Since:</strong> @Model.CreatedDate.ToLocalTime().ToString("dd-MMM-yyyy")</div>
+    </div>
+
+    <form asp-action="Index" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Username" />
+        <input type="hidden" asp-for="RoleName" />
+        <input type="hidden" asp-for="EmployeeId" />
+        <input type="hidden" asp-for="CreatedDate" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="FirstName" class="form-label">First Name *</label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="LastName" class="form-label">Last Name *</label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label">Email *</label>
+                <input asp-for="Email" class="form-control" type="email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MobileNumber" class="form-label">Mobile Number</label>
+                <input asp-for="MobileNumber" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Department</label>
+                <input class="form-control" value="@Model.Department" disabled />
+            </div>
+        </div>
+
+        <div class="alert alert-secondary mt-3 small mb-0">
+            <i class="bi bi-info-circle me-1"></i>You cannot change your own role. Contact an Asset Manager if this needs to change.
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-check-lg me-1"></i>Save Changes</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

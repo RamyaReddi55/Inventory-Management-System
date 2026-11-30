@@ -1,0 +1,23 @@
+@model ReportViewModel
+@{
+    ViewData["Title"] = Model.ReportName;
+}
+@await Html.PartialAsync("_ReportHeader", Model)
+<div class="card p-4">
+    @if (Model.GroupedBreakdown is null || !Model.GroupedBreakdown.Any())
+    {
+        <div class="empty-state"><i class="bi bi-bar-chart"></i>No data for the selected filters.</div>
+    }
+    else
+    {
+        <table class="table table-sm">
+            <thead><tr><th>@(Model.ReportName.Contains("Category") ? "Category" : Model.ReportName.Contains("Location") ? "Location" : "Department")</th><th class="text-end">Count</th></tr></thead>
+            <tbody>
+            @foreach (var kv in Model.GroupedBreakdown)
+            {
+                <tr><td>@kv.Key</td><td class="text-end">@kv.Value</td></tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

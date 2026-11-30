@@ -1,0 +1,174 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Dashboard</h3>
+    <span class="text-muted small">@DateTime.Now.ToString("dddd, dd MMM yyyy")</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3">
+            <div class="stat-label">Total Assets</div>
+            <div class="stat-value">@Model.TotalAssets</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3">
+            <div class="stat-label">Available</div>
+            <div class="stat-value">@Model.AvailableAssets</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3">
+            <div class="stat-label">Assigned</div>
+            <div class="stat-value">@Model.AssignedAssets</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3">
+            <div class="stat-label">Under Maintenance</div>
+            <div class="stat-value">@Model.UnderMaintenanceAssets</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3">
+            <div class="stat-label">Damaged</div>
+            <div class="stat-value">@Model.DamagedAssets</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3">
+            <div class="stat-label">Retired</div>
+            <div class="stat-value">@Model.RetiredAssets</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3">
+            <div class="stat-label">Categories</div>
+            <div class="stat-value">@Model.CategoryCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card p-3">
+            <div class="stat-label">Unread Notifications</div>
+            <div class="stat-value">@Model.UnreadNotificationCount</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Assets by Category</h6>
+            <canvas id="chartCategory" height="200"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Assets by Status</h6>
+            <canvas id="chartStatus" height="200"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Assets by Location</h6>
+            <canvas id="chartLocation" height="200"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Assets by Department</h6>
+            <canvas id="chartDepartment" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Recent Assets</h6>
+            @if (!Model.RecentAssets.Any())
+            {
+                <div class="empty-state py-3"><i class="bi bi-inbox"></i>No assets yet.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th>Code</th><th>Name</th><th>Status</th></tr></thead>
+                        <tbody>
+                        @foreach (var a in Model.RecentAssets)
+                        {
+                            <tr>
+                                <td><a asp-controller="Assets" asp-action="Details" asp-route-id="@a.Id">@a.AssetCode</a></td>
+                                <td>@a.AssetName</td>
+                                <td><span class="badge badge-status-@a.Status">@a.Status</span></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card p-3 h-100">
+            <h6 class="mb-3">Recent Activities</h6>
+            @if (!Model.RecentActivities.Any())
+            {
+                <div class="empty-state py-3"><i class="bi bi-clock-history"></i>No activity recorded yet.</div>
+            }
+            else
+            {
+                <ul class="list-unstyled mb-0 small">
+                    @foreach (var log in Model.RecentActivities)
+                    {
+                        <li class="d-flex justify-content-between border-bottom py-2">
+                            <span><strong>@log.Action</strong> &middot; @log.Description</span>
+                            <span class="text-muted">@log.CreatedDate.ToLocalTime().ToString("dd-MMM HH:mm")</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        function buildChart(id, type, labels, data) {
+            var ctx = document.getElementById(id);
+            if (!ctx) return;
+            new Chart(ctx, {
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: ['#2f5aa8','#5b8def','#8fb7f2','#f2b880','#f28e8e','#a3d9b1','#c9a3e0','#f0d17a']
+                    }]
+                },
+                options: { plugins: { legend: { position: 'bottom' } }, responsive: true }
+            });
+        }
+
+        buildChart('chartCategory', 'doughnut',
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AssetsByCategory.Keys)),
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AssetsByCategory.Values)));
+
+        buildChart('chartStatus', 'doughnut',
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AssetsByStatus.Keys)),
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AssetsByStatus.Values)));
+
+        buildChart('chartLocation', 'bar',
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AssetsByLocation.Keys)),
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AssetsByLocation.Values)));
+
+        buildChart('chartDepartment', 'bar',
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AssetsByDepartment.Keys)),
+            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AssetsByDepartment.Values)));
+    </script>
+}

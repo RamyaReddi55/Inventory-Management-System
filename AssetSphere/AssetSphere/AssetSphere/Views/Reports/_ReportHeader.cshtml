@@ -1,0 +1,55 @@
+@model ReportViewModel
+<div class="card p-4 mb-3">
+    <div class="d-flex justify-content-between flex-wrap">
+        <div>
+            <h4 class="mb-0">@Model.ReportName</h4>
+            <div class="text-muted small">@Model.OrganisationName</div>
+        </div>
+        <div class="text-end small text-muted">
+            <div>Generated: @Model.GeneratedDate.ToString("dd-MMM-yyyy HH:mm")</div>
+            <div>Total Records: @Model.TotalRecords</div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-3">
+    <form method="get" class="row g-2">
+        <div class="col-md-2">
+            <label class="form-label small">From</label>
+            <input type="date" name="from" value="@Model.FromDate?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">To</label>
+            <input type="date" name="to" value="@Model.ToDate?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" />
+        </div>
+        @if (ViewBag.ShowCategoryFilter ?? true)
+        {
+            <div class="col-md-2">
+                <label class="form-label small">Category</label>
+                <select name="categoryId" class="form-select form-select-sm">
+                    <option value="">All</option>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option>
+                    }
+                </select>
+            </div>
+        }
+        @if (ViewBag.ShowStatusFilter ?? true)
+        {
+            <div class="col-md-2">
+                <label class="form-label small">Status</label>
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">All</option>
+                    @foreach (var s in Enum.GetValues<AssetStatus>())
+                    {
+                        <option value="@s" selected="@(Model.Status == s)">@s</option>
+                    }
+                </select>
+            </div>
+        }
+        <div class="col-md-2 align-self-end">
+            <button type="submit" class="btn btn-outline-primary btn-sm w-100">Apply Filters</button>
+        </div>
+    </form>
+</div>

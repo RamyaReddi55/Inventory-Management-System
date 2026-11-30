@@ -1,0 +1,32 @@
+@model ReportViewModel
+@{
+    ViewData["Title"] = "Inventory Activity Report";
+    ViewBag.ShowCategoryFilter = false; ViewBag.ShowStatusFilter = false;
+}
+@await Html.PartialAsync("_ReportHeader", Model)
+<div class="card p-0">
+    @if (Model.ActivityLog is null || !Model.ActivityLog.Any())
+    {
+        <div class="empty-state"><i class="bi bi-clock-history"></i>No activity recorded for the selected filters.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>Action</th><th>Asset (Entity ID)</th><th>Performed By</th><th>Date/Time</th><th>Description</th></tr></thead>
+                <tbody>
+                @foreach (var log in Model.ActivityLog)
+                {
+                    <tr>
+                        <td>@log.Action</td>
+                        <td>#@log.EntityId</td>
+                        <td>@log.PerformedBy</td>
+                        <td>@log.CreatedDate.ToLocalTime().ToString("dd-MMM-yyyy HH:mm")</td>
+                        <td class="small text-muted">@log.Description</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

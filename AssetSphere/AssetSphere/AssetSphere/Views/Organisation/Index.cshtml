@@ -1,0 +1,77 @@
+@model OrganisationFormViewModel
+@{
+    ViewData["Title"] = "Organisation Profile";
+}
+<h3 class="mb-3">Organisation Profile</h3>
+<div class="card p-4">
+    @if (!ViewData.ModelState.IsValid) { <div class="alert alert-danger">@Html.ValidationSummary(false)</div> }
+    <form asp-action="Index" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="LogoPath" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="OrganisationName" class="form-label">Organisation Name *</label>
+                <input asp-for="OrganisationName" class="form-control" />
+                <span asp-validation-for="OrganisationName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="OrganisationCode" class="form-label">Organisation Code</label>
+                <input asp-for="OrganisationCode" class="form-control" />
+            </div>
+
+            <div class="col-md-8">
+                <label asp-for="Address" class="form-label">Address</label>
+                <input asp-for="Address" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="City" class="form-label">City</label>
+                <input asp-for="City" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="State" class="form-label">State</label>
+                <input asp-for="State" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Country" class="form-label">Country</label>
+                <input asp-for="Country" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="PostalCode" class="form-label">Postal Code</label>
+                <input asp-for="PostalCode" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Phone" class="form-label">Phone</label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" type="email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Website" class="form-label">Website</label>
+                <input asp-for="Website" class="form-control" />
+                <span asp-validation-for="Website" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="LogoFile" class="form-label">Logo</label>
+                <input asp-for="LogoFile" class="form-control" type="file" accept=".png,.jpg,.jpeg,.svg" />
+                <span asp-validation-for="LogoFile" class="text-danger small"></span>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.LogoPath))
+            {
+                <div class="col-md-6 d-flex align-items-end">
+                    <img src="@Model.LogoPath" alt="Current logo" style="max-height:60px;" />
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-4"><i class="bi bi-check-lg me-1"></i>Save Organisation Profile</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

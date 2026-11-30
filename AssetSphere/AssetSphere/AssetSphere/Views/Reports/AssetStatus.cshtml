@@ -1,0 +1,24 @@
+@model ReportViewModel
+@{
+    ViewData["Title"] = "Asset Status Report";
+    ViewBag.ShowStatusFilter = false;
+}
+@await Html.PartialAsync("_ReportHeader", Model)
+<div class="card p-4">
+    @if (Model.StatusBreakdown is null || !Model.StatusBreakdown.Any())
+    {
+        <div class="empty-state"><i class="bi bi-clipboard-check"></i>No data for the selected filters.</div>
+    }
+    else
+    {
+        <table class="table table-sm">
+            <thead><tr><th>Status</th><th class="text-end">Count</th></tr></thead>
+            <tbody>
+            @foreach (var kv in Model.StatusBreakdown)
+            {
+                <tr><td><span class="badge badge-status-@kv.Key">@kv.Key</span></td><td class="text-end">@kv.Value</td></tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

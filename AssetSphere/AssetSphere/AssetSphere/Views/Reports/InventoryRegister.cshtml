@@ -1,0 +1,32 @@
+@model ReportViewModel
+@{
+    ViewData["Title"] = "Inventory Register";
+    ViewBag.ShowCategoryFilter = true; ViewBag.ShowStatusFilter = true;
+}
+@await Html.PartialAsync("_ReportHeader", Model)
+<div class="card p-0">
+    @if (!Model.InventoryRegister.Any())
+    {
+        <div class="empty-state"><i class="bi bi-journal-text"></i>No records match the selected filters.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>Asset Code</th><th>Name</th><th>Category</th><th>Status</th><th>Location</th><th>Assigned To</th><th>Purchase Date</th></tr></thead>
+                <tbody>
+                @foreach (var a in Model.InventoryRegister)
+                {
+                    <tr>
+                        <td>@a.AssetCode</td><td>@a.AssetName</td><td>@a.Category.Name</td>
+                        <td><span class="badge badge-status-@a.Status">@a.Status</span></td>
+                        <td>@a.Location</td>
+                        <td>@(a.AssignedToUser?.FullName ?? "-")</td>
+                        <td>@(a.PurchaseDate?.ToString("dd-MMM-yyyy") ?? "-")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

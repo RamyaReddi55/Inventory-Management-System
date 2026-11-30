@@ -1,0 +1,49 @@
+@model List<Notification>
+@{
+    ViewData["Title"] = "Notifications";
+    bool unreadOnly = ViewBag.UnreadOnly ?? false;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Notification Centre</h3>
+    <div class="d-flex gap-2">
+        <a href="?unreadOnly=@(!unreadOnly)" class="btn btn-outline-secondary btn-sm">
+            @(unreadOnly ? "Show All" : "Show Unread Only")
+        </a>
+        <form asp-action="MarkAllRead" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-primary btn-sm"><i class="bi bi-check2-all me-1"></i>Mark All Read</button>
+        </form>
+    </div>
+</div>
+
+<div class="card p-0">
+    @if (!Model.Any())
+    {
+        <div class="empty-state"><i class="bi bi-bell-slash"></i>No notifications to show.</div>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush">
+            @foreach (var n in Model)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-start @(n.IsRead ? "" : "bg-light")">
+                    <div>
+                        @if (!n.IsRead)
+                        {
+                            <span class="badge bg-primary me-2">New</span>
+                        }
+                        <span>@n.Message</span>
+                        <div class="text-muted small mt-1">@n.CreatedDate.ToLocalTime().ToString("dd-MMM-yyyy HH:mm")</div>
+                    </div>
+                    @if (!n.IsRead)
+                    {
+                        <form asp-action="MarkRead" asp-route-id="@n.Id" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Mark Read</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>

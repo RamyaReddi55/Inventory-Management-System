@@ -1,0 +1,12 @@
+@model AssetFormViewModel
+@{
+    ViewData["Title"] = "Add Asset";
+}
+<h3 class="mb-3">Add Asset</h3>
+<div class="card p-4">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        @await Html.PartialAsync("_Form", Model)
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

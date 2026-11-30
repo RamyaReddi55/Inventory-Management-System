@@ -1,0 +1,60 @@
+@model Asset
+@{
+    ViewData["Title"] = "Asset Details";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">@Model.AssetName <span class="text-muted small">(@Model.AssetCode)</span></h3>
+    <div>
+        @if (User.HasPermission(Permissions.EditAsset))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil me-1"></i>Edit</a>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back</a>
+    </div>
+</div>
+
+<div class="card p-4">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9"><span class="badge badge-status-@Model.Status">@Model.Status</span></dd>
+
+        <dt class="col-sm-3">Category</dt>
+        <dd class="col-sm-9">@Model.Category.Name</dd>
+
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">@(Model.Description ?? "-")</dd>
+
+        <dt class="col-sm-3">Serial Number</dt>
+        <dd class="col-sm-9">@(Model.SerialNumber ?? "-")</dd>
+
+        <dt class="col-sm-3">Purchase Date</dt>
+        <dd class="col-sm-9">@(Model.PurchaseDate?.ToString("dd-MMM-yyyy") ?? "-")</dd>
+
+        <dt class="col-sm-3">Purchase Cost</dt>
+        <dd class="col-sm-9">@(Model.PurchaseCost?.ToString("C") ?? "-")</dd>
+
+        <dt class="col-sm-3">Location</dt>
+        <dd class="col-sm-9">@(Model.Location ?? "-")</dd>
+
+        <dt class="col-sm-3">Department</dt>
+        <dd class="col-sm-9">@(Model.Department ?? "-")</dd>
+
+        <dt class="col-sm-3">Assigned To</dt>
+        <dd class="col-sm-9">@(Model.AssignedToUser?.FullName ?? "Unassigned")</dd>
+
+        <dt class="col-sm-3">Created</dt>
+        <dd class="col-sm-9">@Model.CreatedBy on @Model.CreatedDate.ToLocalTime().ToString("dd-MMM-yyyy HH:mm")</dd>
+
+        <dt class="col-sm-3">Last Modified</dt>
+        <dd class="col-sm-9">
+            @if (Model.UpdatedDate.HasValue)
+            {
+                @($"{Model.UpdatedBy} on {Model.UpdatedDate.Value.ToLocalTime():dd-MMM-yyyy HH:mm}")
+            }
+            else
+            {
+                @:Not modified since creation
+            }
+        </dd>
+    </dl>
+</div>
